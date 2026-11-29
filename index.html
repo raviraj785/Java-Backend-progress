@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Raviraj's public Java backend learning log: roadmap, daily notes and progress." />
+  <meta name="theme-color" content="#f4efe6" />
+  <title>Raviraj · Java Backend Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">raviraj<span>/java-backend</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#roadmap">Roadmap</a>
+        <a href="#journal">Journal</a>
+        <a href="https://github.com/raviraj785" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Dark / light">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="kicker">Learning in public · since day one</p>
+        <h1>
+          Java backend,<br>
+          <span class="scribble">one topic at a time.</span>
+        </h1>
+        <p class="lead">
+          I'm Raviraj. This page is my honest log of learning Java, Spring Boot, DSA and the
+          DevOps side of backend work. Nothing polished, just what I finished and what's next.
+        </p>
+
+        <div class="now-card" id="nowCard">
+          <span class="now-label">Currently on</span>
+          <strong id="nowTopic">—</strong>
+          <span class="now-phase" id="nowPhase"></span>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="big-percent">
+          <span id="bigPercent">0</span><small>%</small>
+        </div>
+        <p class="big-caption" id="bigCaption">0 of 0 topics done</p>
+        <div class="segments" id="segments" aria-label="Progress per phase"></div>
+        <p class="note-sticky" id="stickyNote">Tick a topic, the bar moves. Simple.</p>
+      </aside>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers wrap" aria-label="Quick stats">
+      <div class="num"><b id="statDone">0</b><span>topics done</span></div>
+      <div class="num"><b id="statLeft">0</b><span>still to go</span></div>
+      <div class="num"><b id="statHours">0</b><span>hours logged</span></div>
+      <div class="num"><b id="statStreak">0</b><span>day streak</span></div>
+    </section>
+
+    <section class="wrap heat-section">
+      <div class="heat-head">
+        <h2 class="small-h">Last 5 weeks</h2>
+        <span class="muted" id="heatNote">Darker box = more minutes studied</span>
+      </div>
+      <div class="heat" id="heat" role="img" aria-label="Study activity for the last 35 days"></div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="wrap block">
+      <div class="block-head">
+        <div>
+          <p class="kicker">The plan</p>
+          <h2>Roadmap</h2>
+          <p class="muted">Tick things off as I go. The time next to each topic is where it sits in the course video.</p>
+        </div>
+        <div class="tools">
+          <input id="searchInput" type="search" placeholder="Search a topic…" aria-label="Search topics">
+          <div class="chips" role="group" aria-label="Filter topics">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="pending">Pending</button>
+            <button class="chip" data-filter="done">Done</button>
+          </div>
+        </div>
+      </div>
+      <div id="roadmapList" class="phases"></div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="journal" class="wrap block">
+      <div class="block-head">
+        <div>
+          <p class="kicker">Day by day</p>
+          <h2>Journal</h2>
+          <p class="muted">Quick notes on what I studied today. Saved in this browser.</p>
+        </div>
+      </div>
+
+      <div class="journal-grid">
+        <form id="dailyForm" class="paper-form">
+          <h3>Log a session</h3>
+          <div class="row">
+            <label>Date<input id="studyDate" type="date" required></label>
+            <label>Minutes<input id="studyMinutes" type="number" min="0" max="1440" placeholder="90" required></label>
+          </div>
+          <label>What did I study?
+            <input id="studyTopic" type="text" maxlength="140" placeholder="Collections, ArrayList vs LinkedList" required>
+          </label>
+          <label>Notes
+            <textarea id="studyNotes" rows="4" maxlength="1000" placeholder="What clicked? What didn't? What to revise tomorrow?"></textarea>
+          </label>
+          <button class="btn" type="submit">Save entry</button>
+        </form>
+
+        <div>
+          <div class="list-head">
+            <h3>Recent entries</h3>
+            <div class="list-actions">
+              <button class="link-btn" id="exportBtn">Export backup</button>
+              <button class="link-btn" id="importBtn">Import</button>
+              <input type="file" id="importFile" accept="application/json,.json" hidden>
+            </div>
+          </div>
+          <div id="journalList" class="entries"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>Hand-built with plain HTML, CSS &amp; JS. No framework, no login.</span>
+    <span id="saveStatus">Saved in this browser</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/roadmap.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
